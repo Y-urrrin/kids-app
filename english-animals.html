@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>えいごであそぼ</title>
+
+  <link rel="stylesheet" href="english-animals.css">
+</head>
+
+<body>
+
+  <main class="game">
+
+    <!-- 上部メニュー -->
+    <header>
+
+      <a href="index.html" aria-label="ホーム">
+        🏠
+      </a>
+
+      <h1>どうぶつを タッチしてね♪</h1>
+
+      <button id="sound"
+        aria-label="音声切替"
+        aria-pressed="true">
+        🔊
+      </button>
+
+    </header>
+
+
+    <!-- 動物がいる背景画面 -->
+    <div class="scroll" id="scroll">
+
+      <div class="scene" id="scene">
+      </div>
+
+    </div>
+
+
+    <!-- 下部メニュー -->
+    <footer>
+
+      <button id="prev" aria-label="左へ">
+        ◀
+      </button>
+
+      <span id="word" aria-live="polite">
+        ← スワイプしてね →
+      </span>
+
+      <button id="next" aria-label="右へ">
+        ▶
+      </button>
+
+    </footer>
+
+  </main>
+
+  <script src="english-animals.js"></script>
+
+</body>
+
+</html>

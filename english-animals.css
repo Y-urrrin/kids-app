@@ -1,0 +1,231 @@
+/* ================================
+   基本設定
+================================ */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #fff8ed;
+
+  font-family:
+    rounded-mplus-1c,
+    "Hiragino Maru Gothic ProN",
+    sans-serif;
+
+  color: #795c49;
+}
+
+
+/* ================================
+   ゲーム画面全体
+================================ */
+
+.game {
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+
+/* ================================
+   上部・下部メニュー
+================================ */
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  padding: 6px 14px;
+
+  background: #fff4df;
+
+  flex: none;
+}
+
+h1 {
+  font-size: clamp(14px, 3vw, 24px);
+  margin: 0;
+}
+
+
+/* ================================
+   ボタン
+================================ */
+
+button,
+header a {
+  border: 2px solid white;
+  border-radius: 14px;
+
+  background: #f5c76a;
+  color: #765544;
+
+  padding: 5px 15px;
+
+  font-size: 22px;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  touch-action: manipulation;
+}
+
+
+/* ================================
+   横スクロール
+================================ */
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
+
+/* ================================
+   背景イラスト
+================================ */
+
+.scene {
+  position: relative;
+
+  height: 100%;
+  aspect-ratio: 3 / 1;
+
+  background:
+    url("images/english/animals/background.png")
+    center / 100% 100% no-repeat;
+}
+
+
+/* ================================
+   動物の配置
+================================ */
+
+.animal {
+  position: absolute;
+
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+
+  transform: translate(-50%, -100%);
+
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+
+  touch-action: pan-x;
+}
+
+.animal img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/* ================================
+   アニメーションの実行
+================================ */
+
+.animal.play img {
+  animation: hop 0.65s ease-in-out;
+}
+
+.animal.sway.play img {
+  animation: sway 0.65s ease-in-out;
+}
+
+
+/* ================================
+   ジャンプする動き
+================================ */
+
+@keyframes hop {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-14%) scale(1.05);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+
+}
+
+
+/* ================================
+   左右に揺れる動き
+================================ */
+
+@keyframes sway {
+
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(-9deg);
+  }
+
+  75% {
+    transform: rotate(9deg);
+  }
+
+}
+
+
+/* ================================
+   英単語の表示
+================================ */
+
+#word {
+  font-weight: bold;
+  font-size: clamp(14px, 3vw, 25px);
+  text-align: center;
+}
+
+
+/* ================================
+   アニメーション軽減設定
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animal.play img {
+    animation: none;
+  }
+
+}
