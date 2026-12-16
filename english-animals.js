@@ -61,49 +61,53 @@ let soundOn = true;
 
 
 
+
 /* ================================
-   英語の読み上げ
+   英語のMP3音声を再生
 ================================ */
+
+// 音声プレイヤーを作成
+
+const animalAudio = new Audio();
+
+animalAudio.preload = 'auto';
+
 
 function speak(name) {
 
-  if (!soundOn || !('speechSynthesis' in window)) {
+  // 音声OFFの場合は再生しない
+
+  if (!soundOn) {
     return;
   }
 
+
   // 前の音声を停止
-  speechSynthesis.cancel();
 
-  // 読み上げる単語を設定
-  const speech = new SpeechSynthesisUtterance(name);
-
-  speech.lang = 'en-US';
-
-  speech.rate = 0.7;   // 話すスピード
-  speech.pitch = 1.5;   // 声の高さ
-  speech.volume = 1.0;  // 音量
+  animalAudio.pause();
+  animalAudio.currentTime = 0;
 
 
-  // 利用できる音声を取得
-  const voices = speechSynthesis.getVoices();
+  // MP3ファイルの保存場所
+
+  animalAudio.src =
+    'audio/english/animals/' +
+    name.toLowerCase() +
+    '.mp3';
 
 
-  // 女性の英語音声を優先して選択
-  const voice = voices.find(v =>
-    v.lang === 'en-US' &&
-    /Samantha|Google US English|Jenny|Aria|Zira/i.test(v.name)
-  ) || voices.find(v =>
-    v.lang === 'en-US'
-  );
+  // 音量を設定
 
-
-  if (voice) {
-    speech.voice = voice;
-  }
+  animalAudio.volume = 1.0;
 
 
   // 音声を再生
-  speechSynthesis.speak(speech);
+
+  animalAudio.play().catch(error => {
+
+    console.warn('音声再生エラー:', error);
+
+  });
 
 }
 
