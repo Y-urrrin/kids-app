@@ -202,3 +202,13 @@ body {
     aspect-ratio: 2 / 1;
   }
 }
+
+/* 恐竜 */
+.dinosaur {
+  background: #ffe0c2;
+}
+
+/* 景色 */
+.landscape {
+  background: #d8d5ff;
+}

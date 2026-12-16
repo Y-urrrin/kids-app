@@ -65,6 +65,49 @@ const puzzleData = {
         "image": "images/puzzle/hard/sushi_hard.png"
       }
     ]
+  },
+
+  "dinosaur": {
+    "name": "きょうりゅう",
+    "puzzles": [
+      {
+        "name": "ティラノサウルス",
+        "image": "images/puzzle/hard/dinosaur1_hard.png"
+      },
+      {
+        "name": "トリケラトプス",
+        "image": "images/puzzle/hard/dinosaur2_hard.png"
+      },
+      {
+        "name": "ブラキオサウルス",
+        "image": "images/puzzle/hard/dinosaur3_hard.png"
+      },
+      {
+        "name": "ステゴサウルス",
+        "image": "images/puzzle/hard/dinosaur4_hard.png"
+      }
+    ]
+  },
+  "landscape": {
+    "name": "けしき",
+    "puzzles": [
+      {
+        "name": "はる",
+        "image": "images/puzzle/hard/spring_hard.png"
+      },
+      {
+        "name": "なつ",
+        "image": "images/puzzle/hard/summer_hard.png"
+      },
+      {
+        "name": "あき",
+        "image": "images/puzzle/hard/autumn_hard.png"
+      },
+      {
+        "name": "ふゆ",
+        "image": "images/puzzle/hard/winter_hard.png"
+      }
+    ]
   }
 };
 
