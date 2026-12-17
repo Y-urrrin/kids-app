@@ -1,10 +1,11 @@
-const CACHE_NAME = "kids-app-v1";
+const CACHE_NAME = "kids-app-v2";
 
 const STATIC_FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
+  "./update.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
@@ -12,7 +13,6 @@ const STATIC_FILES = [
 
 // 基本ファイルをキャッシュ
 self.addEventListener("install", event => {
-  self.skipWaiting();
 
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
@@ -27,7 +27,7 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys => {
       return Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith("kids-app-") && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       );
     }).then(() => self.clients.claim())
@@ -51,12 +51,12 @@ self.addEventListener("fetch", event => {
     request.destination === "script"
   ) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then(response => {
           const copy = response.clone();
 
           caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
+            if (response.ok) cache.put(request, copy);
           });
 
           return response;
@@ -92,4 +92,9 @@ self.addEventListener("fetch", event => {
       });
     })
   );
+});
+
+// 更新ボタンが押された時だけ新しいバージョンを有効化
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
