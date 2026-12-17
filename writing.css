@@ -351,3 +351,103 @@ button {
 #board {
   touch-action: none;
 }
+/* iPhone横画面の見切れ対策 */
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .app:has(#board) {
+    height: 100dvh;
+    padding: 6px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .app:has(#board) header {
+    min-height: 0;
+    height: 42px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .app:has(#board) h1 {
+    font-size: 18px;
+    padding: 4px 16px;
+    border-width: 2px;
+  }
+
+  .app:has(#board) .back {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .app:has(#board) .content {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .sample {
+    height: calc(100dvh - 95px);
+    min-height: 0;
+    padding: 5px;
+    gap: 3px;
+    font-size: 18px;
+    border-radius: 20px;
+  }
+
+  .sample-kana {
+    font-size: 16dvh;
+    line-height: 1.1;
+  }
+
+  .sample .picture {
+    width: 24dvh;
+    height: 24dvh;
+    object-fit: contain;
+  }
+
+  .sample p {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+
+  .practice {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    container-type: normal;
+    gap: 6px;
+    min-height: 0;
+  }
+
+  #board {
+    width: min(100%, calc(100dvh - 120px));
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+
+  .actions {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .actions button {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+
+  .status {
+    min-height: 18px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
